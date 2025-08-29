@@ -1,0 +1,43 @@
+<div class="container mt-4">
+  <div class="row mb-3">
+    <div class="col-8">
+      <input
+        class="form-control"
+        placeholder="Search packages..."
+        [(ngModel)]="query"
+        (keyup.enter)="load()"
+      />
+    </div>
+    <div class="col-4">
+      <button class="btn btn-primary" (click)="load()">Search</button>
+    </div>
+  </div>
+
+  <div *ngIf="loading">Loading packages...</div>
+  <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+  <div class="row">
+    <div *ngFor="let pkg of packages" class="col-md-4 mb-3">
+      <div class="card h-100">
+        <img
+          *ngIf="pkg.imageUrl"
+          [src]="pkg.imageUrl"
+          class="card-img-top"
+          alt="{{ pkg.title }}"
+        />
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title">{{ pkg.title }}</h5>
+          <p class="card-text">
+            {{ pkg.location }} • {{ pkg.durationDays }} days
+          </p>
+          <p class="mt-auto">
+            <strong>₹ {{ pkg.price }}</strong>
+          </p>
+          <button class="btn btn-outline-primary mt-2" (click)="view(pkg)">
+            View
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

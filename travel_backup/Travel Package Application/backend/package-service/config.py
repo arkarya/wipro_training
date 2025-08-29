@@ -1,0 +1,7 @@
+DB_USER = 'root'
+DB_PASSWORD = 'Password%401'
+DB_HOST = 'localhost'
+DB_NAME = 'package_db'
+
+SQLALCHEMY_DATABASE_URI = f"mysql+pymysql://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:3306/{DB_NAME}"
+SQLALCHEMY_TRACK_MODIFICATIONS = False

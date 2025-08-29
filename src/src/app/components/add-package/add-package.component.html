@@ -1,0 +1,92 @@
+<div class="container mt-5">
+  <div class="card shadow-lg p-4">
+    <h3 class="text-center mb-4">Add New Package</h3>
+
+    <form [formGroup]="packageForm" (ngSubmit)="onSubmit()">
+      <div class="mb-3">
+        <label for="name" class="form-label">Package Name</label>
+        <input
+          id="name"
+          class="form-control"
+          formControlName="name"
+          placeholder="Enter package name"
+        />
+        <div
+          class="text-danger"
+          *ngIf="
+            packageForm.get('name')?.touched && packageForm.get('name')?.invalid
+          "
+        >
+          Package name is required.
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="destination" class="form-label">Destination</label>
+        <input
+          id="destination"
+          class="form-control"
+          formControlName="destination"
+          placeholder="Enter destination"
+        />
+        <div
+          class="text-danger"
+          *ngIf="
+            packageForm.get('destination')?.touched &&
+            packageForm.get('destination')?.invalid
+          "
+        >
+          Destination is required.
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="price" class="form-label">Price (₹)</label>
+        <input
+          id="price"
+          type="number"
+          class="form-control"
+          formControlName="price"
+          placeholder="Enter price"
+        />
+        <div
+          class="text-danger"
+          *ngIf="
+            packageForm.get('price')?.touched &&
+            packageForm.get('price')?.invalid
+          "
+        >
+          Price must be a positive number.
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="slots" class="form-label">Available Slots</label>
+        <input
+          id="slots"
+          type="number"
+          class="form-control"
+          formControlName="slots"
+          placeholder="Enter available slots"
+        />
+        <div
+          class="text-danger"
+          *ngIf="
+            packageForm.get('slots')?.touched &&
+            packageForm.get('slots')?.invalid
+          "
+        >
+          Slots must be at least 1.
+        </div>
+      </div>
+
+      <button
+        type="submit"
+        class="btn btn-primary w-100"
+        [disabled]="packageForm.invalid"
+      >
+        Add Package
+      </button>
+    </form>
+  </div>
+</div>

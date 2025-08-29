@@ -1,0 +1,9 @@
+<h2>This app.html comp</h2>
+Name : {{ name }} <br />
+Desg : {{ desg }} <br />
+Enter username : <input type="text" name="name" [(ngModel)]="username" /><br />
+<button [disabled]="isDisabled" (click)="onSave()">Load</button>
+
+<app-login></app-login>
+<app-register></app-register>
+<router-outlet></router-outlet>

@@ -1,0 +1,15 @@
+export interface TravelPackage {
+  id: number;
+  name: string;
+  destination: string;
+  country : string;
+  price: number;
+  duration_days: number;
+  start_date : Date;
+  description?: string;
+  total_slots : number;
+  available_slots : number;
+  image_url1?: string;
+  image_url2?: string;
+  image_url3?: string;
+}

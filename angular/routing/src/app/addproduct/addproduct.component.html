@@ -1,0 +1,36 @@
+<p>Add Product</p>
+<form #productForm="ngForm" (ngSubmit)="addProduct()">
+  <div>
+    Enter Product ID :
+    <input
+      type="number"
+      name="pid"
+      [(ngModel)]="p.id"
+      required
+      placeholder="Product ID"
+      min="1"
+    />
+    <br />
+    Enter Product Name :
+    <input
+      type="text"
+      name="pname"
+      [(ngModel)]="p.name"
+      placeholder="Product Name"
+      required
+      minlength="3"
+    />
+    <br />
+    Enter Product Price :
+    <input
+      type="number"
+      name="price"
+      [(ngModel)]="p.price"
+      required
+      placeholder="Product Price"
+      min="1"
+    />
+    <br />
+    <button type="submit" [disabled]="!productForm.valid">Add</button>
+  </div>
+</form>

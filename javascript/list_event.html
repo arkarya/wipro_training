@@ -1,0 +1,38 @@
+<html>
+  <head>
+    <script>
+      function addCountry() {
+        var inputelement = document.getElementById("txtctr");
+        var listelement = document.getElementById("countries");
+        const val = inputelement.value;
+        const newlist = document.createElement("li");
+        newlist.textContent = val;
+        listelement.appendChild(newlist);
+      }
+
+      function removeCountry() {
+        var inputelement = document.getElementById("txtctr");
+        var listelement = document.getElementById("countries");
+        var items = listelement.getElementsByTagName("li");
+        const val = inputelement.value;
+        for (let i = 0; i < items.length; i++) {
+          if (items[i].textContent.toLowerCase() === val.toLowerCase()) {
+            listelement.removeChild(items[i]);
+            return;
+          }
+        }
+        window.alert("Entered country is not present.");
+      }
+    </script>
+  </head>
+  <body>
+    <ul id="countries">
+      <li>India</li>
+      <li>Russia</li>
+      <li>Israel</li>
+    </ul>
+    Enter country name : <input type="text" id="txtctr" /><br />
+    <button onclick="addCountry()">Add Country</button>
+    <button onclick="removeCountry()">Remove Country</button>
+  </body>
+</html>

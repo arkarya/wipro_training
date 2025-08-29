@@ -1,0 +1,26 @@
+<p>register works!</p>
+Toggle Button Testing :
+<button (click)="toggle()">{{ isOn ? "Logout" : "Login" }}</button>
+<ol type="a">
+  <li *ngFor="let name of names">{{ name }}</li>
+</ol>
+<table border="1">
+  <tr>
+    <td>ID</td>
+    <td>Name</td>
+    <td>Dept</td>
+  </tr>
+  <tr *ngFor="let emp of employees">
+    <td>{{ emp.eid }}</td>
+    <td>{{ emp.name }}</td>
+    <td>{{ emp.dept }}</td>
+  </tr>
+</table>
+
+Page Load Status :
+<div [ngSwitch]="status">
+  <p *ngSwitchCase="'loading'">Loading</p>
+  <p *ngSwitchCase="'Completed'">Success</p>
+  <p *ngSwitchCase="'Error'">Error</p>
+  <p *ngSwitchDefault>Unknown</p>
+</div>

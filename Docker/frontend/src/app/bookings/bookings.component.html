@@ -1,0 +1,42 @@
+<div class="glass-table-wrapper w-100">
+  <section class="text-center">
+    <div class="table-responsive">
+      <table class="table table-hover table-striped align-middle w-100 mb-0 text-dark">
+        <thead class="table-light text-uppercase text-secondary small">
+          <tr>
+            <th scope="col">Booking ID</th>
+            <th scope="col">Package ID</th>
+            <th scope="col">Date</th>
+            <th scope="col">Adults</th>
+            <th scope="col">Children</th>
+            <th scope="col">Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-container *ngIf="bookings.length > 0; else noBookings">
+            <tr *ngFor="let booking of bookings">
+              <td data-label="ID">{{ booking.id }}</td>
+              <td data-label="Package">{{ booking.pkg_id }}</td>
+              <td data-label="Date">{{ booking.date | date:'mediumDate' }}</td>
+              <td data-label="Adults">{{ booking.total_adults }}</td>
+              <td data-label="Children">{{ booking.total_children }}</td>
+              <td data-label="Amount">{{ booking.amt_paid }}</td>
+            </tr>
+          </ng-container>
+
+          <ng-template #noBookings>
+            <tr>
+              <td colspan="6" class="text-center py-5">
+                <div class="d-flex justify-content-center align-items-center w-100" style="height: 100%;">
+                  <span class="text-muted fst-italic fs-5">
+                    No previous bookings.
+                  </span>
+                </div>
+              </td>
+            </tr>
+          </ng-template>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

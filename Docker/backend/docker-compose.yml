@@ -1,0 +1,74 @@
+services:
+  booking:
+    build: ./bookingService
+    ports:
+      - "5002:5002"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - travel_net
+   
+
+  package:
+    build: ./packageService
+    ports:
+      - "5001:5001"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - travel_net
+
+  user:
+    build: ./userService
+    ports:
+      - "5003:5003"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - travel_net
+   
+
+  gateway:
+    build: ./gateway
+    ports:
+      - "5000:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - travel_net
+   
+
+  db:
+    image: mysql:latest
+    restart: always
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+    environment:
+      - MYSQL_ROOT_PASSWORD=root
+      - MYSQL_DATABASE=travel_app
+      - MYSQL_USER=dba
+      - MYSQL_PASSWORD=Password@1
+    ports:
+      - "3307:3306"
+    volumes:
+      - travel_data:/var/lib/mysql
+    networks:
+      - travel_net
+   
+
+volumes:
+  travel_data:
+
+networks: 
+  travel_net: 
+    driver: bridge
+
+
+

@@ -1,0 +1,33 @@
+<p>Add Product</p>
+<form [formGroup]="productForm" (ngSubmit)="addProduct()">
+  <label for="id">Enter Product ID : </label>
+  <input type="number" name="id" formControlName="id" [(ngModel)]="p.id" />
+  <div *ngIf="productForm.get('id')?.invalid && productForm.get('id')?.touched">
+    Product ID is required.
+  </div>
+  <br />
+  <label for="id">Enter Product Name : </label>
+  <input type="text" name="name" formControlName="name" [(ngModel)]="p.name" />
+  <div
+    *ngIf="productForm.get('name')?.invalid && productForm.get('name')?.touched"
+  >
+    Product name should have 3 letters or more.
+  </div>
+  <br />
+  <label for="id">Enter Product Price : </label>
+  <input
+    type="number"
+    name="price"
+    formControlName="price"
+    [(ngModel)]="p.price"
+  />
+  <div
+    *ngIf="
+      productForm.get('price')?.invalid && productForm.get('price')?.touched
+    "
+  >
+    Product price should be 1 or more.
+  </div>
+  <br />
+  <button type="submit" [disabled]="productForm.invalid">Add</button>
+</form>

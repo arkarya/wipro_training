@@ -1,0 +1,28 @@
+<div class="container mt-5">
+  <h2 style="text-align: center; color: black">Products List</h2>
+  <table class="table align-middle mb-0 bg-white">
+    <thead class="table-light">
+      <tr>
+        <th scope="col">ID</th>
+        <th scope="col">Name</th>
+        <th scope="col">Price</th>
+        <th scope="col">Action</th>
+      </tr>
+    </thead>
+    <tr *ngFor="let p of products" scope="row" class="align-bottom">
+      <td>{{ p.id }}</td>
+      <td>{{ p.name }}</td>
+      <td>{{ p.price }}</td>
+      <td>
+        <button
+          type="button"
+          class="btn btn-link btn-rounded btn-sm fw-bold"
+          data-mdb-ripple-color="dark"
+          (click)="view(p)"
+        >
+          View
+        </button>
+      </td>
+    </tr>
+  </table>
+</div>

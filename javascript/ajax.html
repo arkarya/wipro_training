@@ -1,0 +1,28 @@
+<html>
+  <head>
+    <title>AJAX</title>
+    <script>
+      function load() {
+        let xhr = new XMLHttpRequest();
+        xhr.open("GET", "https://jsonplaceholder.typicode.com/users/1", true);
+        xhr.onload = function () {
+          if (xhr.status === 200) {
+            var user = JSON.parse(xhr.responseText);
+            document.getElementById(
+              "display"
+            ).innerHTML = `<h2>ID : ${user.id} and Name : ${user.name}</h2>`;
+          } else console.log("Error", xhr.status);
+        };
+        xhr.send();
+      }
+    </script>
+  </head>
+  <body>
+    <div id="display"></div>
+    <button id="data">Load Data</button>
+    <script>
+      var btn = document.getElementById("data");
+      btn.addEventListener("click", load);
+    </script>
+  </body>
+</html>

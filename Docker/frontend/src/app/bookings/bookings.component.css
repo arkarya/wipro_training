@@ -1,0 +1,12 @@
+.glass-table-wrapper {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+body {
+  background: linear-gradient(135deg, #a8edea, #fed6e3);
+}

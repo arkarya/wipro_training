@@ -1,0 +1,16 @@
+<h2 style="text-align: center">Testing Angular Project</h2>
+
+<div>
+  <label for="uid">Enter User ID : </label>
+  <input type="number" [(ngModel)]="user.id" />
+  <button (click)="fetchUser(user.id)">Fetch</button>
+</div>
+<div>
+  <h3>{{ greeting }}</h3>
+  <h4>User details are :</h4>
+  <br />
+  ID : {{ user.id }} <br />
+  Name : {{ user.name }} <br />
+  Username : {{ user.username }} <br />
+  Email : {{ user.email }}
+</div>

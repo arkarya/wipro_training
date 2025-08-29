@@ -1,0 +1,8 @@
+<p>Login</p>
+<form (ngSubmit)="validate()">
+  <label for="username">Username : </label>
+  <input type="text" name="uid" [(ngModel)]="username" /><br />
+  <label for="password">Password : </label>
+  <input type="text" name="lid" [(ngModel)]="password" /><br />
+  <button type="submit">Login</button>
+</form>

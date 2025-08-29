@@ -1,0 +1,61 @@
+<div >
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top shadow-sm mb-2" style="background-color: #e3f2fd; height: 50px;">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="/home">
+          <img src="./../assets/logo.png" alt="Dream 2 Destination" height="50" class="me-2 p-2" />
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+            <li class="nav-item"><a class="nav-link active" href="/home">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="/packages">Packages</a></li>
+            <li class="nav-item"><a class="nav-link" href="/bookings">My Bookings</a></li>
+
+            <li class="nav-item mx-lg-3 my-2 my-lg-0">
+              <form class="d-flex" role="search">
+                <input class="form-control form-control-sm" type="search" placeholder="Dream Destination!" aria-label="Search" />
+                <button class="btn btn-outline-primary btn-sm ms-2" type="submit">Go</button>
+              </form>
+            </li>
+              
+            <li class="nav-item">
+              <a class="btn btn-primary ms-lg-3" href="/book">Book Now</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+  
+</div>
+
+<div class="pt-5 mt-4">
+  <router-outlet></router-outlet>
+</div>
+
+
+
+<footer class="bg-dark text-light py-4 fixed-bottom">
+  <div class="container text-center small">
+    <p class="mb-1">&copy; 2025 Dream 2 Destination All rights reserved.</p>
+    <p class="mb-1">
+      <a href="#" class="text-primary text-decoration-none mx-2">Privacy Policy</a> |
+      <a href="#" class="text-primary text-decoration-none mx-2">Terms</a> |
+      <a href="#" class="text-primary text-decoration-none mx-2">Contact</a>
+    </p>
+    <p class="mb-0">
+      Follow us:
+      <a href="#" class="text-primary text-decoration-none mx-2">Facebook</a> |
+      <a href="#" class="text-primary text-decoration-none mx-2">Twitter</a> |
+      <a href="#" class="text-primary text-decoration-none mx-2">Instagram</a>
+    </p>
+  </div>
+</footer>
+
+

@@ -1,0 +1,109 @@
+<div class="container-fluid min-vh-100 d-flex justify-content-center align-items-center">
+  <div class="row w-100 justify-content-center">
+    
+      <div class="card shadow-lg rounded-4 p-3 w-50" style="background-color: #ffffffcc; backdrop-filter: blur(8px); border: 1px solid rgba(0, 0, 0, 0.1);">
+
+        <!-- Title -->
+        <h4 class="text-center mb-4 text-dark">User Registration</h4>
+        
+        <!-- Form -->
+        <form [formGroup]="registerForm" (ngSubmit)="register()">
+          <!-- Success & Error Alerts -->
+          <div *ngIf="success" class="alert alert-success mt-3">{{ success }}</div>
+          <div *ngIf="error" class="alert alert-danger mt-3">{{ error }}</div>
+          <!-- Name -->
+          <div class="mb-2">
+            <label for="name" class="form-label text-dark">Full Name</label>
+            <input
+              type="text"
+              id="name"
+              formControlName="name"
+              class="form-control"
+              [ngClass]="{ 'is-invalid': submitted && f['name'].errors }"
+              placeholder="Enter your full name"
+            />
+            <div *ngIf="submitted && f['name'].errors" class="invalid-feedback">
+              Name is required.
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="mb-2">
+            <label for="email" class="form-label text-dark">Email address</label>
+            <input
+              type="email"
+              id="email"
+              formControlName="email"
+              class="form-control"
+              [ngClass]="{ 'is-invalid': submitted && f['email'].errors }"
+              placeholder="you@example.com"
+            />
+            <div *ngIf="submitted && f['email'].errors" class="invalid-feedback">
+              <div *ngIf="f['email'].errors['required']">Email is required.</div>
+              <div *ngIf="f['email'].errors['email']">Invalid email format.</div>
+            </div>
+          </div>
+
+          <!-- Phone -->
+          <div class="mb-2">
+            <label for="phone" class="form-label text-dark">Phone Number</label>
+            <input
+              type="tel"
+              id="phone"
+              minlength=10
+              formControlName="phone"
+              class="form-control"
+              [ngClass]="{ 'is-invalid': submitted && f['phone'].errors }"
+              placeholder="e.g. 98765 43210"
+            />
+            <div *ngIf="submitted && f['phone'].errors" class="invalid-feedback">
+              <div *ngIf="f['phone'].errors['required']">Phone number is required.</div>
+              <div *ngIf="f['phone'].errors['minLength']">Email is required.</div>
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="mb-2">
+            <label for="password" class="form-label text-dark">Password</label>
+            <input
+              type="password"
+              id="password"
+              formControlName="password"
+              class="form-control"
+              [ngClass]="{ 'is-invalid': submitted && f['password'].errors }"
+              placeholder="Create a password"
+            />
+            <div *ngIf="submitted && f['password'].errors" class="invalid-feedback">
+              <div *ngIf="f['password'].errors['required']">Password is required.</div>
+              <div *ngIf="f['password'].errors['minLength']">Password is required.</div>
+            </div>
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="mb-3">
+            <label for="confirmPassword" class="form-label text-dark">Confirm Password</label>
+            <input
+              type="password"
+              id="confirmPassword"
+              formControlName="confirmPassword"
+              class="form-control"
+              [ngClass]="{
+                'is-invalid': submitted && (f['confirmPassword'].errors || registerForm.hasError('passwordMismatch'))
+              }"
+              placeholder="Re-enter password"
+            />
+            <div *ngIf="submitted && registerForm.hasError('passwordMismatch')" class="invalid-feedback">
+              Passwords do not match.
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="btn btn-primary w-100">Register</button>
+
+          
+
+        </form>
+      </div>
+    
+  </div>
+</div>

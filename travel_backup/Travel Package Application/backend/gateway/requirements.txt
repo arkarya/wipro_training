@@ -1,0 +1,2 @@
+FLASK == 3.1.1
+REQUESTS == 2.32.5

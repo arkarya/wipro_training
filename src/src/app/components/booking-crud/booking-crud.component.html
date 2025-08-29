@@ -1,0 +1,53 @@
+<div class="container mt-4">
+  <div class="card p-3">
+    <h4>{{ isEdit ? "Edit Booking" : "New Booking" }}</h4>
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="mb-3">
+        <label class="form-label">Name</label>
+        <input class="form-control" formControlName="name" />
+        <div
+          *ngIf="f['name'].touched && f['name'].invalid"
+          class="text-danger small"
+        >
+          Name is required (min 2).
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input class="form-control" formControlName="email" />
+        <div
+          *ngIf="f['email'].touched && f['email'].invalid"
+          class="text-danger small"
+        >
+          Valid email required.
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Phone</label>
+        <input class="form-control" formControlName="phone" />
+        <div
+          *ngIf="f['phone'].touched && f['phone'].invalid"
+          class="text-danger small"
+        >
+          Enter valid phone.
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Guests</label>
+        <input type="number" class="form-control" formControlName="guests" />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Start Date</label>
+        <input type="date" class="form-control" formControlName="startDate" />
+      </div>
+
+      <button class="btn btn-primary" [disabled]="form.invalid">
+        {{ isEdit ? "Update" : "Book" }}
+      </button>
+    </form>
+  </div>
+</div>

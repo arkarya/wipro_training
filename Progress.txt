@@ -1,0 +1,3 @@
+Aug 1 - UI(HTML, CSS) --> Done
+Aug 2 - Javascript --> Done
+Aug 4 - Javascript --> Done

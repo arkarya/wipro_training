@@ -1,0 +1,30 @@
+<html>
+  <head>
+    <script>
+      function display1() {
+        var p = document.getElementsByClassName("myclass");
+        p[0].innerHTML = "This is new content for para-1 tag";
+        p[1].innerHTML = "This is new content for para-2 tag";
+        var h = document.getElementById("heading");
+        h.innerHTML = "Heading changes h2";
+        var t = document.getElementsByTagName("h1");
+        t[0].innerHTML = "This changes h1";
+      }
+
+      function display2() {
+        var p = document.getElementById("heading");
+        p.innerHTML = "This is new content for h2 tag";
+      }
+    </script>
+  </head>
+  <body>
+    <p class="myclass">First Paragraph</p>
+    <br />
+    <h2 id="heading">This is h2 heading</h2>
+    <h1>This is h1 heading</h1>
+    <p class="myclass">Second Paragraph</p>
+    <br />
+    <button onclick="display1()">Button1</button>
+    <button onclick="display2()">Button2</button>
+  </body>
+</html>

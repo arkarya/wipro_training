@@ -1,0 +1,5 @@
+FLASK == 3.1.1
+FLASK-SQLAlchemy == 3.1.1
+FLASK-RESTFul == 0.3.10
+REQUESTS == 2.32.5
+PYMYSQL == 1.1.1

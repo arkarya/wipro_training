@@ -1,0 +1,37 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-2 w-100">
+  <div class="container-fluid">
+    <a class="navbar-brand" routerLink="/">Dream 2 Destination</a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/">Packages</a>
+        </li>
+        <!-- navbar.component.html -->
+        <li class="nav-item" *ngIf="auth.isAdmin()">
+          <a class="nav-link" routerLink="/add-package">Add Package</a>
+        </li>
+
+        <li class="nav-item" *ngIf="auth.token">
+          <a class="nav-link" routerLink="/bookings">My Bookings</a>
+        </li>
+        <li class="nav-item" *ngIf="!auth.token">
+          <a class="nav-link" routerLink="/login">Login</a>
+        </li>
+        <li class="nav-item" *ngIf="!auth.token">
+          <a class="nav-link" routerLink="/register">Register</a>
+        </li>
+        <li class="nav-item" *ngIf="auth.token">
+          <a class="nav-link" (click)="logout()">Logout</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

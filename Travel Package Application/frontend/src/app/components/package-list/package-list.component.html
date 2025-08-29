@@ -1,0 +1,50 @@
+<div class="container-fluid py-5" style="min-height: 100vh;">
+  <!-- Search Bar -->
+  <div class="row mb-4 justify-content-center">
+    <div class="col-8 col-md-6">
+      <input
+        class="form-control bg-white bg-opacity-75"
+        placeholder="Search packages..."
+        [(ngModel)]="query"
+        (keyup.enter)="load()"
+      />
+    </div>
+    <div class="col-4 col-md-2">
+      <button class="btn btn-primary w-100" (click)="load()">Search</button>
+    </div>
+  </div>
+
+  <!-- Loading/Error Messages -->
+  <div *ngIf="loading" class="text-center text-white mb-3">
+    Loading packages...
+  </div>
+  <div *ngIf="error" class="alert alert-danger text-center">
+    {{ error }}
+  </div>
+
+  <!-- Package Cards -->
+  <div class="row">
+    <div *ngFor="let pkg of packages" class="col-sm-12 col-md-6 col-lg-4 mb-4">
+      <div class="card h-100 shadow bg-white bg-opacity-75 border-0">
+        <img
+          *ngIf="pkg.image_url1"
+          [src]="pkg.image_url1"
+          class="card-img-top"
+          alt="{{ pkg.name }}"
+        />
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title">{{ pkg.name }}</h5>
+          <p class="card-text">
+            {{ pkg.destination }} • {{ pkg.duration_days }} days
+          </p>
+          <p class="mt-auto">
+            <strong>₹ {{ pkg.price }}</strong>
+          </p>
+          <button class="btn btn-outline-primary mt-2" (click)="view(pkg)">
+            View
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

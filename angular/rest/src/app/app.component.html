@@ -1,0 +1,14 @@
+<h2 style="text-align: center">REST API</h2>
+
+<div>
+  <label for="uid">Enter User ID : </label>
+  <input type="number" name="uid" [(ngModel)]="user.id" placeholder="User ID" />
+  <button (click)="fetchUser()">Fetch</button>
+</div>
+<div>
+  <h4>The user details are :</h4>
+  ID: {{ user.id }} <br />
+  Name:{{ user.name }} <br />
+  Username:{{ user.username }} <br />
+  Email:{{ user.email }}
+</div>

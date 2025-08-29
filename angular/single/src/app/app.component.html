@@ -1,0 +1,7 @@
+<h2>Testing Single component</h2>
+<app-login [products]="products"></app-login>
+<app-register
+  [products]="products"
+  (productSelected)="selectedProduct($event)"
+></app-register>
+<p *ngFor="let p of newProduct">{{ p.name }} - {{ p.price }}</p>

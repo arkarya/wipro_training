@@ -1,0 +1,24 @@
+<html>
+  <head>
+    <title>Js in HTML</title>
+  </head>
+  <script>
+    function employee(name, desg, salary) {
+      this.name = name;
+      this.desg = desg;
+      this.salary = salary;
+    }
+  </script>
+  <body>
+    <p>Let the hacking begin.....!</p>
+    <script>
+      let e2 = new employee("Anonymous", "Hacker", 120000);
+      console.log(e2.desg);
+      let x = parseInt(prompt("Enter the values of x"));
+      let y = parseInt(prompt("Enter the values of y"));
+      document.write("The sum x and y is :" + (x + y));
+      window.alert("operation success");
+      document.write(Object.values(e2));
+    </script>
+  </body>
+</html>
